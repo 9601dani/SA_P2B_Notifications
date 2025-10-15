@@ -60,3 +60,14 @@ security:
 client:
   services:
     auth-identity: ${AUTH-IDENTITY_URL:http://localhost:8081}
+
+  # Configuracion Rabbit
+rabbitmq:
+  host: ${RABBIT_HOST:localhost}
+  port: ${RABBIT_PORT:5672}
+  username: ${RABBIT_USER:guest}
+  password: ${RABBIT_PASS:guest}
+
+  # Cola de servicio
+  queues:
+    user_register_confirm: notification.user.register.queue

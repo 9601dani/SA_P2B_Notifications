@@ -1,0 +1,18 @@
+#Microservicio Notification
+#Solo se necesita arrancar un docker, pero si lo instalas en tu sistema tambien xD
+version: '3.8'
+services:
+  rabbitmq:
+    image: rabbitmq:3-management
+    hostname: rabbitmq-host # Docker Host
+    ports:
+      - "5672:5672"   # Puerto de AMQP para la aplicacion Spring Boot
+      - "15672:15672" # Puerto de Interfaz AMQP
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    healthcheck:
+      test: ["CMD", "rabbitmqctl", "status"]
+      interval: 5s
+      timeout: 10s
+      retries: 5
