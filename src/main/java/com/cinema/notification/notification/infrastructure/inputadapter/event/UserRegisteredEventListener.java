@@ -19,6 +19,7 @@ public class UserRegisteredEventListener {
     // Solo necesitamos referenciar el nombre de la cola que ya fue declarada y vinculada en RabbitConfig.
     @RabbitListener(queues = "${rabbitmq.queues.user_register_confirm}")
     public void handleUserRegistered(Map<String, Object> payload) {
+        System.out.println("Información enviada: " + payload);
 
         UserCodeCaseDto userDto = UserCodeCaseDto.builder()
                 .fullName((String) payload.get("username"))
@@ -29,5 +30,4 @@ public class UserRegisteredEventListener {
         notificationUseCase.notifyConfirmRegister(userDto);
         System.out.println("Procesando notificación para: " + userDto.email());
     }
-
 }

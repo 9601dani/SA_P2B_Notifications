@@ -68,6 +68,8 @@ rabbitmq:
   username: ${RABBIT_USER:guest}
   password: ${RABBIT_PASS:guest}
 
-  # Cola de servicio
+  exchange: user.exchange
+  routing:
+    registered: user.registered
   queues:
-    user_register_confirm: notification.user.register.queue
+    user_register_confirm: user.registered.queue
