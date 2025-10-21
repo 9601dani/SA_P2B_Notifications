@@ -3,7 +3,6 @@ server:
   error:
     include-message: always
     include-binding-errors: always
-
   servlet:
     context-path: /api/notification
 
@@ -34,9 +33,7 @@ spring:
     show-sql: true
     hibernate:
       ddl-auto: validate
-
     open-in-view: false
-
     properties:
       hibernate:
         dialect: org.hibernate.dialect.PostgreSQLDialect
@@ -60,16 +57,23 @@ security:
 client:
   services:
     auth-identity: ${AUTH-IDENTITY_URL:http://localhost:8081}
+    cinema: ${CINEMA_URL:http://localhost:8083}
+    movie: ${MOVIE_URL:http://localhost:8084}
 
-  # Configuracion Rabbit
 rabbitmq:
   host: ${RABBIT_HOST:localhost}
   port: ${RABBIT_PORT:5672}
   username: ${RABBIT_USER:guest}
   password: ${RABBIT_PASS:guest}
 
-  exchange: user.exchange
+  exchange:
+    user: user.exchange
+    showTime: showTime.exchange
+
   routing:
     registered: user.registered
+    showTime_created: showTime.created
+
   queues:
     user_register_confirm: user.registered.queue
+    showTime_created_notify: showTime.created.queue

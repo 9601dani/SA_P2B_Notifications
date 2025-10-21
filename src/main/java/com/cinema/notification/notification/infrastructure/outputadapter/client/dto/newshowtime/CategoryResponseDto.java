@@ -1,0 +1,11 @@
+package com.cinema.notification.notification.infrastructure.outputadapter.client.dto.newshowtime;
+import lombok.Builder;
+
+import java.util.UUID;
+
+@Builder(toBuilder = true)
+public record CategoryResponseDto(
+        UUID id,
+        String name
+) {
+}

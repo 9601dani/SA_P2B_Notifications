@@ -1,4 +1,4 @@
-package com.cinema.notification.notification.application.usecase;
+package com.cinema.notification.notification.application.usecase.confirmcode;
 
 import com.cinema.notification.common.application.annotations.UseCase;
 import com.cinema.notification.notification.application.ports.input.NotificationCodeConfirmUserRegisterInputPort;

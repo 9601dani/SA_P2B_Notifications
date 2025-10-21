@@ -12,32 +12,64 @@ import org.springframework.context.annotation.Configuration;
 
 @Configuration
 public class RabbitConfig {
-    @Value("${rabbitmq.exchange:user.exchange}")
-    private String exchangeName;
+
+    // === USER ===
+    @Value("${rabbitmq.exchange.user:user.exchange}")
+    private String userExchange;
 
     @Value("${rabbitmq.routing.registered:user.registered}")
-    private String routingRegistered;
+    private String userRegisteredRoutingKey;
 
     @Value("${rabbitmq.queues.user_register_confirm:user.registered.queue}")
-    private String queueName;
+    private String userRegisterQueue;
 
+    // === SHOWTIME ===
+    @Value("${rabbitmq.exchange.showTime:showTime.exchange}")
+    private String showTimeExchange;
+
+    @Value("${rabbitmq.routing.showTime_created:showTime.created}")
+    private String showTimeCreatedRoutingKey;
+
+    @Value("${rabbitmq.queues.showTime_created_notify:showTime.created.queue}")
+    private String showTimeCreatedQueue;
+
+    // === USER CONFIGURATION ===
     @Bean
-    public TopicExchange exchange() {
-        return new TopicExchange(exchangeName, true, false);
+    public TopicExchange userExchange() {
+        return new TopicExchange(userExchange, true, false);
     }
 
     @Bean
-    public Queue notificationQueue() {
-        return new Queue(queueName, true);
+    public Queue userRegisterQueue() {
+        return new Queue(userRegisterQueue, true);
     }
 
     @Bean
-    public Binding bindingRegistered(Queue notificationQueue, TopicExchange exchange) {
-        return BindingBuilder.bind(notificationQueue)
-                .to(exchange)
-                .with(routingRegistered);
+    public Binding userBinding(Queue userRegisterQueue, TopicExchange userExchange) {
+        return BindingBuilder.bind(userRegisterQueue)
+                .to(userExchange)
+                .with(userRegisteredRoutingKey);
     }
 
+    // === SHOWTIME CONFIGURATION ===
+    @Bean
+    public TopicExchange showTimeExchange() {
+        return new TopicExchange(showTimeExchange, true, false);
+    }
+
+    @Bean
+    public Queue showTimeCreatedQueue() {
+        return new Queue(showTimeCreatedQueue, true);
+    }
+
+    @Bean
+    public Binding showTimeBinding(Queue showTimeCreatedQueue, TopicExchange showTimeExchange) {
+        return BindingBuilder.bind(showTimeCreatedQueue)
+                .to(showTimeExchange)
+                .with(showTimeCreatedRoutingKey);
+    }
+
+    // === COMMON ===
     @Bean
     public Jackson2JsonMessageConverter jackson2JsonMessageConverter() {
         return new Jackson2JsonMessageConverter();
@@ -51,3 +83,4 @@ public class RabbitConfig {
         return rabbitTemplate;
     }
 }
+

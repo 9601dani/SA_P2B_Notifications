@@ -1,4 +1,4 @@
-package com.cinema.notification.notification.application.usecase;
+package com.cinema.notification.notification.application.usecase.confirmcode;
 
 import lombok.Builder;
 

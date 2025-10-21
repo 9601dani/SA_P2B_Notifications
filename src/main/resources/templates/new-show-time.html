@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nueva Función Disponible</title>
+    <style>
+        * {
+            color: #cdd6f4;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #1e1e2e;
+            font-family: "Arial", sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #313244;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            width: 500px;
+            max-width: 500px;
+            min-width: 500px;
+        }
+        h1 {
+            color: #94e2d5;
+            margin-bottom: 10px;
+        }
+        .movie-image {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            margin: 15px 0;
+        }
+        .info {
+            text-align: left;
+            margin-top: 15px;
+        }
+        .info p {
+            margin: 8px 0;
+            font-size: 16px;
+        }
+        .label {
+            color: #94e2d5;
+            font-weight: bold;
+        }
+        .highlight {
+            color: #f9e2af;
+            font-weight: bold;
+        }
+        .price {
+            margin-top: 20px;
+            font-size: 20px;
+            color: #a6e3a1;
+            font-weight: bold;
+        }
+        .footer {
+            margin-top: 25px;
+            font-size: 14px;
+            color: #bac2de;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🎬 ¡Nueva Función Disponible!</h1>
+
+    <img
+            th:src="${showTime.urlImageMovie}"
+            alt="Imagen de la película"
+            class="movie-image"
+    />
+
+    <h2 class="highlight" th:text="${showTime.nameMovie}">Nombre de la Película</h2>
+
+    <div class="info">
+        <p><span class="label">Cine: </span> <span th:text="${showTime.nameCinema}">Cine X 1</span></p>
+        <p><span class="label">Sala: </span> <span th:text="${showTime.nameRoom}">Sala 1</span></p>
+        <p><span class="label">Duración: </span> <span th:text="${showTime.durationMinutes}">120</span> min</p>
+        <p>
+            <span class="label">Inicio: </span>
+            <span th:text="${#temporals.format(showTime.startTime, 'dd/MM/yyyy HH:mm')}">20/10/2025 20:00</span>
+        </p>
+        <p class="price">
+            Precio: Q<span th:text="${#numbers.formatDecimal(showTime.price, 1, 2)}">35.00</span>
+        </p>
+    </div>
+
+    <div class="footer">
+        <p>Gracias por ser parte de <strong>CINEMA-GT</strong></p>
+    </div>
+</div>
+</body>
+</html>
