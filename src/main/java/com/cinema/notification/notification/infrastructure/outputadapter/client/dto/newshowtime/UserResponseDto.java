@@ -9,6 +9,7 @@ public record UserResponseDto(
         UUID id,
         String email,
         String roleName,
+         String fullName,
         boolean active
 ) {
 }
