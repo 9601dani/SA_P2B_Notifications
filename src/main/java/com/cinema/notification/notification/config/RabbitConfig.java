@@ -33,6 +33,16 @@ public class RabbitConfig {
     @Value("${rabbitmq.queues.showTime_created_notify:showTime.created.queue}")
     private String showTimeCreatedQueue;
 
+    // === PROMOTION ===
+    @Value("${rabbitmq.exchange.promotion:promotion.exchange}")
+    private String promotionExchange;
+
+    @Value("${rabbitmq.routing.promotion_created:promotion.created}")
+    private String promotionCreatedRoutingKey;
+
+    @Value("${rabbitmq.queues.promotion_created_notify:promotion.created.queue}")
+    private String promotionCreatedQueue;
+
     // === USER CONFIGURATION ===
     @Bean
     public TopicExchange userExchange() {
@@ -67,6 +77,24 @@ public class RabbitConfig {
         return BindingBuilder.bind(showTimeCreatedQueue)
                 .to(showTimeExchange)
                 .with(showTimeCreatedRoutingKey);
+    }
+
+    // === PROMOTION CONFIGURATION ===
+    @Bean
+    public TopicExchange promotionExchange() {
+        return new TopicExchange(promotionExchange, true, false);
+    }
+
+    @Bean
+    public Queue promotionCreatedQueue() {
+        return new Queue(promotionCreatedQueue, true);
+    }
+
+    @Bean
+    public Binding promotionBinding(Queue promotionCreatedQueue, TopicExchange promotionExchange) {
+        return BindingBuilder.bind(promotionCreatedQueue)
+                .to(promotionExchange)
+                .with(promotionCreatedRoutingKey);
     }
 
     // === COMMON ===

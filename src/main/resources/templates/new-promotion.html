@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nueva Promoción Disponible</title>
+    <style>
+        * {
+            color: #cdd6f4;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #1e1e2e;
+            font-family: "Arial", sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #313244;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+            text-align: center;
+            width: 520px;
+            max-width: 520px;
+            min-width: 520px;
+        }
+        h1 {
+            color: #94e2d5;
+            margin-bottom: 10px;
+        }
+        h2 {
+            color: #f9e2af;
+            margin-bottom: 15px;
+        }
+        .badge {
+            display: inline-block;
+            background-color: #45475a;
+            color: #cdd6f4;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+        .info {
+            text-align: left;
+            margin-top: 15px;
+        }
+        .info p {
+            margin: 8px 0;
+            font-size: 16px;
+        }
+        .label {
+            color: #94e2d5;
+            font-weight: bold;
+        }
+        .highlight {
+            color: #f9e2af;
+            font-weight: bold;
+        }
+        .discount {
+            margin-top: 15px;
+            font-size: 22px;
+            color: #a6e3a1;
+            font-weight: bold;
+        }
+        .footer {
+            margin-top: 25px;
+            font-size: 14px;
+            color: #bac2de;
+        }
+        .description {
+            background-color: #45475a;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 15px;
+            color: #cdd6f4;
+        }
+        .greeting {
+            font-size: 16px;
+            color: #bac2de;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🎁 ¡Nueva Promoción Disponible!</h1>
+
+    <p class="greeting">
+        Hola <span class="highlight" th:text="${promotion.userName}">Elvis</span>,<br/>
+        <span th:text="'¡' + ${promotion.cinemaName} + ' tiene algo especial para ti!'">¡Cine Lux tiene algo especial para ti!</span>
+    </p>
+
+    <h2 th:text="${promotion.title}">Título de la Promoción</h2>
+    <span class="badge" th:switch="${promotion.targetType}">
+        <span th:case="'MOVIE'">Película</span>
+        <span th:case="'ROOM'">Sala</span>
+        <span th:case="'CLIENT'">Cliente</span>
+        <span th:case="*">General</span>
+    </span>
+
+    <div class="description" th:text="${promotion.description}">
+        Disfruta de un descuento especial en nuestras funciones de fin de semana.
+    </div>
+
+    <div class="info">
+        <!-- Tipo de promoción -->
+        <p th:switch="${promotion.targetType}">
+            <span th:case="'MOVIE'">
+                <span class="label">Aplica a la película:</span>
+                <span class="highlight" th:text="${promotion.nameTarget}">Avatar 2</span>
+            </span>
+            <span th:case="'ROOM'">
+                <span class="label">Aplica a la sala:</span>
+                <span class="highlight" th:text="${promotion.nameTarget}">Sala 3</span>
+            </span>
+            <span th:case="'CLIENT'">
+                <span class="label">Promoción exclusiva para ti, cliente especial:</span>
+                <span class="highlight" th:text="${promotion.nameTarget}">Elvis Aguilar</span>
+            </span>
+            <span th:case="*">
+                <span class="label">Aplica a:</span>
+                <span class="highlight" th:text="${promotion.nameTarget}">General</span>
+            </span>
+        </p>
+
+        <!-- Imagen solo para película o sala -->
+        <img th:if="${promotion.targetType == 'MOVIE' or promotion.targetType == 'ROOM'}"
+             th:src="${promotion.imageUrl}"
+             alt="Imagen de la promoción"
+             style="width: 100%; max-width: 500px; border-radius: 8px; margin: 15px 0;" />
+
+        <p><span class="label">Inicio:</span>
+            <span th:text="${#temporals.format(promotion.startDate, 'dd/MM/yyyy')}">25/10/2025</span>
+        </p>
+        <p><span class="label">Fin:</span>
+            <span th:text="${#temporals.format(promotion.endDate, 'dd/MM/yyyy')}">05/11/2025</span>
+        </p>
+        <p class="discount">
+            Descuento: <span th:text="${#numbers.formatDecimal(promotion.discountPercentage, 1, 2)}">15.00</span>%
+        </p>
+    </div>
+
+    <div class="footer">
+        <p th:text="'Con cariño, el equipo de ' + ${promotion.cinemaName}">Con cariño, el equipo de Cine Lux</p>
+        <p>Gracias por ser parte de <strong>CINEMA-GT</strong></p>
+    </div>
+</div>
+</body>
+</html>

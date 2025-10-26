@@ -69,11 +69,15 @@ rabbitmq:
   exchange:
     user: user.exchange
     showTime: showTime.exchange
+    promotion: promotion.exchange
 
   routing:
     registered: user.registered
     showTime_created: showTime.created
+    promotion_created: promotion.created
 
   queues:
     user_register_confirm: user.registered.queue
     showTime_created_notify: showTime.created.queue
+    promotion_created_notify: promotion.created.queue
+
