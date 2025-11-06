@@ -74,14 +74,17 @@ rabbitmq:
     user: user.exchange
     showTime: showTime.exchange
     promotion: promotion.exchange
+    billTransaction: billTransaction.exchange
 
   routing:
     registered: user.registered
     showTime_created: showTime.created
     promotion_created: promotion.created
+    billTransaction_created: billTransaction.created
 
   queues:
     user_register_confirm: user.registered.queue
     showTime_created_notify: showTime.created.queue
     promotion_created_notify: promotion.created.queue
+    billTransaction_created_notify: billTransaction.created.queue
 

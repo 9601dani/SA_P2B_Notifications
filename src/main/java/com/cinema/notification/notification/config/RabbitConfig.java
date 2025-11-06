@@ -61,6 +61,16 @@ public class RabbitConfig {
                 .with(userRegisteredRoutingKey);
     }
 
+    // === BILL NOTIFICATION ===
+    @Value("${rabbitmq.exchange.billTransaction:billTransaction.exchange}")
+    private String billTransactionExchange;
+
+    @Value("${rabbitmq.routing.billTransaction_created:billTransaction.created}")
+    private String billTransactionCreatedRoutingKey;
+
+    @Value("${rabbitmq.queues.billTransaction_created_notify:billTransaction.created.queue}")
+    private String billTransactionCreatedQueue;
+
     // === SHOWTIME CONFIGURATION ===
     @Bean
     public TopicExchange showTimeExchange() {
@@ -96,6 +106,25 @@ public class RabbitConfig {
                 .to(promotionExchange)
                 .with(promotionCreatedRoutingKey);
     }
+
+    // === BILL NOTIFICATION CONFIGURATION ===
+    @Bean
+    public TopicExchange billTransactionTopicExchange() {
+        return new TopicExchange(billTransactionExchange, true, false);
+    }
+
+    @Bean
+    public Queue billTransactionTopicQueue() {
+        return new Queue(billTransactionCreatedQueue, true);
+    }
+
+    @Bean
+    public Binding billTransactionTopicBinding(Queue billTransactionTopicQueue, TopicExchange billTransactionTopicExchange) {
+        return BindingBuilder.bind(billTransactionTopicQueue)
+                .to(billTransactionTopicExchange)
+                .with(billTransactionCreatedRoutingKey);
+    }
+
 
     // === COMMON ===
     @Bean

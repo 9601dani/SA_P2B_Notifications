@@ -18,13 +18,18 @@ public class UserRegisteredEventListener {
     public void handleUserRegistered(Map<String, Object> payload) {
 //        System.out.println("Información enviada: " + payload);
 
-        UserCodeCaseDto userDto = UserCodeCaseDto.builder()
-                .fullName((String) payload.get("username"))
-                .code((String) payload.get("code"))
-                .email((String) payload.get("email"))
-                .build();
+        try{
+            UserCodeCaseDto userDto = UserCodeCaseDto.builder()
+                    .fullName((String) payload.get("username"))
+                    .code((String) payload.get("code"))
+                    .email((String) payload.get("email"))
+                    .build();
 
-        notificationUseCase.notifyConfirmRegister(userDto);
+            notificationUseCase.notifyConfirmRegister(userDto);
+        }catch (Exception e){
+            System.out.println("Error al procesar la notificación de registro de usuario: " + e.getMessage());
+        }
+
 //        System.out.println("Procesando notificación para: " + userDto.email());
     }
 }

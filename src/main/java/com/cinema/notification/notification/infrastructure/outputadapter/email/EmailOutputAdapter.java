@@ -4,9 +4,11 @@ package com.cinema.notification.notification.infrastructure.outputadapter.email;
 
 import com.cinema.notification.common.infrastructure.exception.RequestConflictException;
 import com.cinema.notification.notification.application.ports.output.ConfirmationRegisterUseNotificationPort;
+import com.cinema.notification.notification.application.ports.output.NotificationBillOutputPort;
 import com.cinema.notification.notification.application.ports.output.NotificationNewPromotionCustomersOutputPort;
 import com.cinema.notification.notification.application.ports.output.newshowtime.NotificationNewShowTimeCustomersOutputPort;
 import com.cinema.notification.notification.application.ports.output.RenderTemplate;
+import com.cinema.notification.notification.application.usecase.bill.BillData;
 import com.cinema.notification.notification.application.usecase.confirmcode.UserCodeCaseDto;
 import com.cinema.notification.notification.application.usecase.newpromotion.NewPromotionCaseDto;
 import com.cinema.notification.notification.application.usecase.newshowtime.NewShowTimeCaseDto;
@@ -20,7 +22,7 @@ import java.util.Map;
 @Component
 @RequiredArgsConstructor
 public class EmailOutputAdapter implements ConfirmationRegisterUseNotificationPort, NotificationNewShowTimeCustomersOutputPort,
-        NotificationNewPromotionCustomersOutputPort {
+        NotificationNewPromotionCustomersOutputPort, NotificationBillOutputPort {
 
     private final SendEmail sendEmail;
     private final RenderTemplate renderTemplate;
@@ -60,6 +62,18 @@ public class EmailOutputAdapter implements ConfirmationRegisterUseNotificationPo
                     "Nueva Promocion la aplicacion de cinema-GT", newShotTimeHtml);
         } catch (Exception e) {
             throw new RequestConflictException("No se pudo enviar la notificacion de la nueva promocion");
+        }
+    }
+
+    @Override
+    public void notifyBill(BillData billData) {
+        Map<String, Object> templateVariables = Map.of("billData", billData);
+        String newBillHtml = renderTemplate.renderTemplate("bill", templateVariables);
+        try {
+            sendEmail.sendHtmlEmail("APP-CINEMA-GT", billData.userEmail().trim(),
+                    "Factura de Transaccion cinema-GT", newBillHtml);
+        } catch (Exception e) {
+            throw new RequestConflictException("No se pudo enviar la notificacion de la factura");
         }
     }
 }

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Factura Electrónica - Cinema GT</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f9f9fb;
+            color: #2d2d2d;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        .invoice-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        .header {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        .content {
+            padding: 30px;
+        }
+        .section {
+            margin-bottom: 25px;
+        }
+        .section-title {
+            font-weight: 600;
+            color: #1a1a2e;
+            border-bottom: 2px solid #1a1a2e;
+            padding-bottom: 6px;
+            margin-bottom: 12px;
+            font-size: 18px;
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        .info-item {
+            display: flex;
+            flex-direction: column;
+        }
+        .info-label {
+            font-weight: 600;
+            color: #555;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+        .info-value {
+            font-size: 15px;
+            color: #2d2d2d;
+        }
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        .table th {
+            background-color: #f4f4f8;
+            color: #1a1a2e;
+            font-weight: 600;
+            text-align: left;
+            padding: 12px 15px;
+            border-bottom: 2px solid #1a1a2e;
+        }
+        .table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+        }
+        .table .total-row {
+            font-weight: 600;
+            background-color: #f0f7ff;
+        }
+        .total-amount {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a1a2e;
+            text-align: right;
+            margin-top: 10px;
+        }
+        .footer {
+            background-color: #f8f9fa;
+            padding: 20px 30px;
+            text-align: center;
+            font-size: 13px;
+            color: #666;
+            border-top: 1px solid #eee;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .badge-recharge { background-color: #d4edda; color: #155724; }
+        .badge-debit { background-color: #f8d7da; color: #721c24; }
+        .badge-other { background-color: #fff3cd; color: #856404; }
+
+        @media (max-width: 600px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            .invoice-container {
+                margin: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="invoice-container">
+    <!-- Encabezado -->
+    <div class="header">
+        <h1>Factura Electrónica</h1>
+        <p>Cinema GT – Sistema de Transacciones</p>
+    </div>
+
+    <div class="content">
+
+        <!-- Datos del Emisor y Receptor -->
+        <div class="section">
+            <div class="section-title">Información de la Factura</div>
+            <div class="info-grid">
+                <div>
+                    <div class="info-item">
+                        <span class="info-label">Emisor</span>
+                        <span class="info-value">Cinema GT - APP-CINEMA-GT</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">NIT</span>
+                        <span class="info-value">12345678-9</span>
+                    </div>
+                </div>
+                <div>
+                    <div class="info-item">
+                        <span class="info-label" th:text="${billData.isCinema} ? 'Destinatario (Administrador)' : 'Cliente'">
+                            Cliente
+                        </span>
+                        <span class="info-value" th:text="${billData.isCinema} ? ${billData.cinemaName} : ${billData.userName}">
+                            Nombre del Cliente
+                        </span>
+                    </div>
+                    <div class="info-item" th:if="${!billData.isCinema}">
+                        <span class="info-label">Correo Electrónico</span>
+                        <span class="info-value" th:text="${billData.userEmail}">email@ejemplo.com</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Detalles de Transacción -->
+        <div class="section">
+            <div class="section-title">Detalles de la Transacción</div>
+
+            <table class="table">
+                <thead>
+                <tr>
+                    <th>Concepto</th>
+                    <th>Tipo</th>
+                    <th>Fecha</th>
+                    <th>Monto</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td th:text="${billData.description}">Compra de boletos</td>
+                    <td>
+                        <span class="badge"
+                              th:classappend="${
+                                  billData.transactionType == 'recharge' ? 'badge-recharge' :
+                                  (billData.transactionType.startsWith('debit') ? 'badge-debit' : 'badge-other')
+                              }"
+                              th:text="${
+                                  billData.transactionType == 'recharge' ? 'Recarga de Saldo' :
+                                  billData.transactionType == 'debit_ticket' ? 'Débito por Compra de Boleto' :
+                                  billData.transactionType == 'debit_snack' ? 'Débito por Snacks' :
+                                  billData.transactionType == 'debit_ad' ? 'Débito por Publicidad' :
+                                  billData.transactionType == 'debit_ad_block' ? 'Débito por Bloque de Anuncios' :
+                                  billData.transactionType == 'debit_cinema' ? 'Débito por estancia' :
+                                  billData.transactionType == 'other' ? 'Otro Concepto' : 'Transacción'
+                              }">
+                            Tipo
+                        </span>
+                    </td>
+                    <td th:text="${billData.transactionDate}">2025-04-05 14:30</td>
+                    <td th:text="${#numbers.formatCurrency(billData.amount)}">Q 150.00</td>
+                </tr>
+                <tr class="total-row">
+                    <td colspan="3" style="text-align: right; font-weight: 600;">Total a Pagar:</td>
+                    <td class="total-amount" th:text="${#numbers.formatCurrency(billData.amount)}">Q 150.00</td>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Nota Adicional -->
+        <div class="section" th:if="${billData.isCinema}">
+            <p style="font-size: 14px; color: #555; font-style: italic;">
+                Esta factura ha sido emitida al administrador del cine <strong th:text="${billData.cinemaName}"></strong>
+                por el uso de servicios en la plataforma Cinema GT.
+            </p>
+        </div>
+
+        <div class="section" th:unless="${billData.isCinema}">
+            <p style="font-size: 14px; color: #555; font-style: italic;">
+                Gracias por tu transacción en Cinema GT. Este es tu comprobante oficial.
+            </p>
+        </div>
+    </div>
+
+    <!-- Pie de página -->
+    <div class="footer">
+        <p><strong>Cinema GT</strong> | Sistema de Gestión de Transacciones</p>
+        <p>Este es un correo automático. Por favor, no respondas a este mensaje.</p>
+        <p>¿Necesitas ayuda? Contacta a <a href="mailto:soporte@cinema-gt.com" style="color: #1a1a2e;">soporte@cinema-gt.com</a></p>
+    </div>
+</div>
+</body>
+</html>

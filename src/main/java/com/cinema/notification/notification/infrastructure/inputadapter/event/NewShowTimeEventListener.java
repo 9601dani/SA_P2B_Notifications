@@ -20,14 +20,18 @@ public class NewShowTimeEventListener {
 
     @RabbitListener(queues = "${rabbitmq.queues.showTime_created_notify}")
     public void handleNewShowTime(Map<String, Object> payload) {
+        try{
+            NewShowTimeCaseDto newShowDto = NewShowTimeCaseDto.builder()
+                    .price(new BigDecimal(payload.get("price").toString()))
+                    .roomId(UUID.fromString(payload.get("roomId").toString()))
+                    .movieId(UUID.fromString(payload.get("movieId").toString()))
+                    .startTime(LocalDateTime.parse((String) payload.get("startTime")))
+                    .build();
 
-        NewShowTimeCaseDto newShowDto = NewShowTimeCaseDto.builder()
-                .price(new BigDecimal(payload.get("price").toString()))
-                .roomId(UUID.fromString(payload.get("roomId").toString()))
-                .movieId(UUID.fromString(payload.get("movieId").toString()))
-                .startTime(LocalDateTime.parse((String) payload.get("startTime")))
-                .build();
+            notificationNewShowTimeCustomersInputPort.notifyNewShowTimeCustomers(newShowDto);
+        }catch (Exception e){
+            System.out.println("Error al procesar el nuevo showtime: " + e.getMessage());
+        }
 
-        notificationNewShowTimeCustomersInputPort.notifyNewShowTimeCustomers(newShowDto);
     }
 }
